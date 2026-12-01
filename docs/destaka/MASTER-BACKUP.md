@@ -1,6 +1,60 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-11-27 (Crons filtram assinantes ativos. Dashboard protegido. UTM/referrer tracking server-side. Floricultura no onboarding.)
-**Status:** Score 85 (unificado). 5 posts/semana. Reviews com IA (variacao corrigida). Pecanha ativo (so assinantes). Taxa conversao 20%. Multi-vertical flores pronto. Dashboard protegido. UTM tracking server-side. **WhatsApp PRONTO: 9 templates aprovados, aguardando Coexistence Paula.**
+**Ultima atualizacao:** 2026-12-01 (Financeiro Stripe. CPF no checkout. Score honesto. Posts agendados. WhatsApp 7 gatilhos operacionais.)
+**Status:** Score 85 (unificado). 5 posts/semana agendados (1/dia). Reviews com IA + WA. Pecanha ativo. Taxa conversao 20%. Multi-vertical flores pronto. Dashboard protegido. UTM tracking server-side. **WhatsApp 100% OPERACIONAL: 7 gatilhos ativos, aguardando Coexistence Paula para review automation.**
+
+---
+
+## Sessao 2026-12-01: Financeiro + Score Honesto + Posts Agendados + WhatsApp Completo
+
+### Relatorio financeiro Stripe
+- Paula Bacellar: 2 pagamentos (22/10 e 22/11, R$197 cada, total R$394)
+- Nome completo: Paula Bacellar Pereira Soares de Souza
+- CPF: 122.697.727-84
+- Endereco: Av. NSra Copacabana 1066 sala 910, RJ, CEP 22060-002
+- Proximo pagamento: 22/12/2026
+- Anchieta Landim: signup sem assinatura, sem pagamentos
+- Marina (MARINABELA): 0 usos do cupom
+
+### Checkout com CPF/CNPJ
+- tax_id_collection habilitado no Stripe checkout
+- Novos clientes preenchem documento fiscal automaticamente
+
+### Referral Paula
+- Codigo PAULA, landing_slug=saude
+- Link: destaka.com.br/saude?ref=PAULA
+
+### Score fix (backend + verificar publico)
+- Backend: avaliacoes max 20->25 (volume 6->10pts, resposta 4->5pts)
+- Verificar publico: reviews granulares (0/2/4/7/10 em vez de binario 10+)
+- Categorias indisponiveis (posts, servicos, atributos): "nao avaliado" em vez de 0
+- Score nao reescala: bruto de 100. NCX = 57/100 (antes: 81 inflado)
+
+### Posts agendados (fix critico)
+- Antes: instagram-sync e post-generator publicavam 5 posts de uma vez
+- Depois: 1o publica imediatamente, restante agenda (1/dia, 13h UTC / 10h BRT)
+- scheduled-post-publisher cron cuida da publicacao diaria
+
+### WhatsApp: todos 7 templates operacionais
+- destaka_boas_vindas (dia 0): ja existia
+- destaka_checkin (dia 14): ja existia
+- destaka_resumo_mensal (dia 30): ja existia
+- destaka_posts_pendentes: implementado (apos gerar/agendar posts)
+- destaka_nova_avaliacao: implementado (review 4-5 estrelas)
+- destaka_avaliacao_negativa: implementado (review 1-3 estrelas)
+- destaka_reconectar: implementado (token Google desconectado)
+
+### Aprendizados
+147. Score publico reescalado infla notas (57/70 vira 81/100). Score bruto e mais honesto
+148. Posts publicados todos de uma vez prejudicam o algoritmo do Google. 1 por dia e correto
+149. Volume de reviews binario (10+ = max) nao discrimina. Escala progressiva e mais justa
+
+### Commits sessao 01/12
+- f0c5b0c feat: coleta CPF/CNPJ no checkout
+- 1649122 fix: avaliacoes backend 20->25
+- 024ba6c fix: scorer publico honesto
+- 29d9d48 fix: nao reescalar score publico
+- 993d846 fix: posts agendados + WA notify
+- 1311c89 feat: WA gatilhos reviews + reconexao
 
 ---
 
