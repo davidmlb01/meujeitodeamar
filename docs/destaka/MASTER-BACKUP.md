@@ -1,6 +1,35 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-02 (QA completo 25 bugs + NCX desbloqueado + auto-populate + WhatsApp fix. 8 commits.)
-**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional (todos botoes auditados). NCX: Zernio conectado, boas-vindas WA enviada. **NCX pendente: clicar "Reconectar agora" (token Google) para ativar dados completos.** Primeira conexao agora popula tudo automaticamente (posts, concorrentes, reviews). WhatsApp boas-vindas triggera no onboarding (nao mais no subscription.activated).
+**Ultima atualizacao:** 2026-12-02 (sessao 3: pagina WhatsApp Business no dashboard + auditoria infraestrutura WA. 1 commit.)
+**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional. Nova pagina /dashboard/whatsapp para conexao WA Business. **Paula: amanha conectar WA Business via dashboard (Embedded Signup Meta).** NCX pendente: clicar "Reconectar agora" (token Google).
+
+---
+
+## Sessao 2026-12-02 (sessao 3): Pagina WhatsApp Business no Dashboard
+
+### Feature /dashboard/whatsapp
+- 4 estados visuais: pendente (CTA conectar), ativo (stats + form manual), shadow (warning migracao), desconectado (reconectar)
+- API GET /api/wa-reviews/connection
+- Sidebar atualizado (WhatsApp entre Posts e Otimizacoes)
+- Zero marca de terceiro na UI
+
+### Auditoria infraestrutura WhatsApp
+- Kapso: CONNECTED, verificado, numero +55 21 99594-8188
+- 9 templates aprovados na Meta (pedido_avaliacao_v1 incluso)
+- review_settings Paula: delay 1 dia, janela 9h-18h, cap 150/mes, confidence 0.85
+- whatsapp_connections Paula: pending, phone_number_id null (aguardando conexao)
+
+### Dados Paula
+- Org ID: f6c6416f-3c34-4bea-b75e-bb8c1056369e
+- Ja usa WhatsApp Business
+- Kapso link: https://app.kapso.ai/phone-numbers/connect?ref=f6c6416f-3c34-4bea-b75e-bb8c1056369e
+
+### Commits
+- 02cb571 feat: pagina WhatsApp Business no dashboard
+
+### Aprendizados
+159. Kapso autentica via X-API-Key (nao Bearer). Templates em /meta/whatsapp/v24.0/{businessAccountId}/message_templates
+160. whatsapp_connections pode existir pending sem phone_number_id. Embedded Signup preenche via webhook
+161. MobileNav herda de DashboardLayout (exporta FREE_ITEMS/PAID_ITEMS)
 
 ---
 
