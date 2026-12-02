@@ -1,6 +1,6 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-02 (QA completo dashboard: 25 bugs corrigidos. NCX desbloqueado. Zernio connect fix. 5 commits.)
-**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional (todos botoes auditados e corrigidos). NCX: onboarding completo, optimization_report gerado, gbp_location_id corrigido. **NCX pendente: clicar "Conectar ao Google" (Zernio) + "Reconectar agora" (token Google) para ativar posts e dados completos.**
+**Ultima atualizacao:** 2026-12-02 (Admin view-as: ver dashboard de qualquer cliente. Fix checkout Stripe. QA 25 bugs. NCX desbloqueado.)
+**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional. Admin pode visualizar dashboard de qualquer cliente (botao olho na tabela). Checkout Stripe com tax_id_collection corrigido. **NCX pendente: clicar "Conectar ao Google" (Zernio) + "Reconectar agora" (token Google).**
 
 ---
 
