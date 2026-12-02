@@ -1,6 +1,6 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-02 (Admin view-as: ver dashboard de qualquer cliente. Fix checkout Stripe. QA 25 bugs. NCX desbloqueado.)
-**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional. Admin pode visualizar dashboard de qualquer cliente (botao olho na tabela). Checkout Stripe com tax_id_collection corrigido. **NCX pendente: clicar "Conectar ao Google" (Zernio) + "Reconectar agora" (token Google).**
+**Ultima atualizacao:** 2026-12-02 (QA completo 25 bugs + NCX desbloqueado + auto-populate + WhatsApp fix. 8 commits.)
+**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional (todos botoes auditados). NCX: Zernio conectado, boas-vindas WA enviada. **NCX pendente: clicar "Reconectar agora" (token Google) para ativar dados completos.** Primeira conexao agora popula tudo automaticamente (posts, concorrentes, reviews). WhatsApp boas-vindas triggera no onboarding (nao mais no subscription.activated).
 
 ---
 
@@ -53,6 +53,9 @@
 - 86d9678 fix: Zernio getOrCreateProfile detecta 'already exists'
 - 5269af4 fix: QA audit - 25 bugs corrigidos em todas as abas
 - 74540f8 fix: 7 bugs restantes do QA audit - dashboard 100% funcional
+- 1467dcf fix: Reconectar agora dispara OAuth direto (antes so linkava pra /configuracoes)
+- cf60660 feat: gerar posts + descobrir concorrentes + sync reviews na primeira conexao
+- 8da362e fix: WhatsApp boas-vindas dispara no onboarding (quando telefone ja existe)
 
 ### Aprendizados
 153. ZernioApiError nao segue padrao HTTP status. Detectar por mensagem alem de .status
@@ -60,6 +63,9 @@
 155. Hardcoded props (plan="free", tokenInvalid=false) sao bugs invisiveis
 156. Banners de conexao devem SEMPRE mostrar erros ao usuario
 157. MobileNav e Desktop sidebar devem compartilhar logica de lock/subscriber
+158. Botao "Reconectar agora" deve disparar OAuth direto, nao redirecionar para outra pagina
+159. Auth callback e Zernio callback devem disparar TODOS os collectors na primeira conexao
+160. WhatsApp sequence deve triggerar no onboarding.completed (phone existe), nao subscription.activated (phone null)
 
 ---
 
