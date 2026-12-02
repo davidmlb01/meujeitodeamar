@@ -1,6 +1,38 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-01 (Financeiro Stripe. CPF no checkout. Score honesto. Posts agendados. WhatsApp 7 gatilhos operacionais.)
-**Status:** Score 85 (unificado). 5 posts/semana agendados (1/dia). Reviews com IA + WA. Pecanha ativo. Taxa conversao 20%. Multi-vertical flores pronto. Dashboard protegido. UTM tracking server-side. **WhatsApp 100% OPERACIONAL: 7 gatilhos ativos, aguardando Coexistence Paula para review automation.**
+**Ultima atualizacao:** 2026-12-02 (Fix checkout Stripe NCX. 4 commits. NCX assinou. Referral PAULA registrado.)
+**Status:** 2 clientes ativos (Paula + NCX). Score 85 Paula. Checkout Stripe 100% funcional (tax_id_collection + customer_update). Dashboard race condition corrigida. GBP API listLocations fix. **NCX pendente: completar onboarding + gbp_location_id correcao.**
+
+---
+
+## Sessao 2026-12-02: Fix Checkout Stripe NCX + QA End-to-End
+
+### NCX (2o cliente) assinou
+- Email: ncx.fisio@gmail.com, Org: f679f27e
+- Stripe subscription: sub_1UiHfGAwJUjY0HfesJyFrtyb
+- Referral PAULA registrado
+- Specialty: fisioterapeuta
+
+### 4 fixes criticos
+1. **Stripe checkout**: customer_update precisa de `{ name: 'auto', address: 'auto' }` com tax_id_collection para customers existentes
+2. **GBP API**: listLocations readMask nao suporta attributes/serviceItems. Adicionado getLocation() para enriquecimento separado no gbp-audit
+3. **Race condition dashboard**: getDashboardContext redirecionava para /diagnostico antes da page checar checkout=success. Refatorado: ensureSubscriber() em cada sub-page (8 pages)
+4. **Copy**: duplo ponto na mensagem de erro OfferSection
+
+### Commits
+- f0541be fix: checkout Stripe exige customer_update com tax_id_collection
+- 378feb4 fix: readMask do listLocations nao suporta attributes/serviceItems
+- 6d6b62f fix: race condition no dashboard pos-checkout
+- a240948 fix: Stripe customer_update precisa de name E address auto
+
+### Pendente NCX
+- lgpd_ai_consent: null (onboarding nao completado)
+- gbp_location_id: ChIJT9ImFRzDmwARO6hl1c6nXrg (Place ID, gbp-audit corrige quando onboarding completar)
+- gbp_profiles: null, scores: null
+
+### Aprendizados
+150. Stripe tax_id_collection com customer existente exige customer_update com TODOS os campos ausentes (name + address). SDK define 3 campos: name, address, shipping
+151. Google Business Profile API v1 locations.list nao aceita attributes e serviceItems no readMask. Usar locations.get
+152. Redirect de subscription nao deve ficar em utility compartilhada. Cada page decide quando redirecionar (query params como checkout=success)
 
 ---
 
