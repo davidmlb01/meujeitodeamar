@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Destaka Saúde</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-snap-type:y mandatory;overflow-y:scroll}
+body{background:#071a19;color:#fff;font-family:'Plus Jakarta Sans',sans-serif;line-height:1.6}
+
+.s{width:100vw;height:100vh;background:#071a19;display:flex;flex-direction:column;justify-content:center;position:relative;padding:80px;scroll-snap-align:start;page-break-after:always;overflow:hidden}
+.s-c{align-items:center;text-align:center}
+.s-l{align-items:flex-start;text-align:left}
+
+.logo{position:absolute;top:32px;left:48px;display:inline-flex;align-items:center;gap:6px;z-index:10}
+.logo svg{flex-shrink:0;display:block}
+.logo-t{font-weight:700;color:#fff;font-size:18px;letter-spacing:-0.015em;line-height:1}
+.logo-d{width:1px;height:14px;background:rgba(255,255,255,0.22);flex-shrink:0;display:block}
+.logo-v{font-weight:500;color:#14B8A6;font-size:9px;text-transform:uppercase;letter-spacing:0.18em;line-height:1}
+.cta-logo{display:inline-flex;align-items:center;gap:8px}
+.cta-logo svg{flex-shrink:0;display:block}
+.cta-logo .logo-t{font-size:28px}
+.cta-logo .logo-d{height:20px}
+.cta-logo .logo-v{font-size:13px}
+
+.sn{position:absolute;bottom:28px;right:40px;font-size:11px;color:rgba(255,255,255,0.2)}
+
+.h-xl{font-family:'Instrument Serif',serif;font-size:clamp(48px,7vw,80px);font-weight:400;line-height:1.05;color:#fff}
+.h-lg{font-family:'Instrument Serif',serif;font-size:clamp(36px,5vw,56px);font-weight:400;line-height:1.1;color:#fff}
+.h-md{font-family:'Instrument Serif',serif;font-size:clamp(28px,3.5vw,42px);font-weight:400;line-height:1.15;color:#fff}
+.accent{color:#5EEAD4}
+.sub{font-size:clamp(16px,2vw,20px);color:rgba(255,255,255,0.55);line-height:1.6;max-width:640px}
+.label{font-size:11px;font-weight:700;color:#5EEAD4;text-transform:uppercase;letter-spacing:0.1em;margin-bottom:16px}
+
+.x-list{list-style:none;display:flex;flex-direction:column;gap:18px}
+.x-list li{display:flex;align-items:center;gap:14px;font-size:18px;color:rgba(255,255,255,0.8)}
+.x-list .ic{font-size:16px;width:28px;text-align:center;flex-shrink:0}
+.ck{color:#4ADE80}.cr{color:#EF4444}
+
+.split{display:flex;gap:80px;align-items:center;width:100%;max-width:1100px}
+.sp-l{flex:1}.sp-r{flex:1}
+
+.val-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid rgba(255,255,255,0.06)}
+.val-n{font-size:16px;color:rgba(255,255,255,0.6)}
+.val-p{font-size:16px;color:rgba(255,255,255,0.35);text-decoration:line-through}
+
+.geo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;max-width:320px}
+.gc{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.03em;padding:4px;text-align:center}
+.gg{background:rgba(74,222,128,0.15);color:#4ADE80;border:1px solid rgba(74,222,128,0.25)}
+.gy{background:rgba(251,191,36,0.12);color:#FBBF24;border:1px solid rgba(251,191,36,0.2)}
+.gr{background:rgba(239,68,68,0.1);color:#EF4444;border:1px solid rgba(239,68,68,0.2)}
+
+.pc{display:flex;gap:16px}
+.pci{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:20px;flex:1}
+.pci .tg{font-size:10px;font-weight:700;color:#14B8A6;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px}
+.pci .tt{font-size:14px;font-weight:600;color:rgba(255,255,255,0.85);line-height:1.4}
+
+.rb{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:12px;padding:24px;max-width:520px}
+.rb-s{color:#FBBF24;font-size:18px;margin-bottom:8px}
+.rb-t{font-size:15px;color:rgba(255,255,255,0.7);font-style:italic;margin-bottom:16px;line-height:1.5}
+.rb-r{border-left:3px solid #14B8A6;padding-left:16px;margin-top:12px}
+.rb-rl{font-size:11px;font-weight:700;color:#14B8A6;margin-bottom:6px}
+.rb-rt{font-size:14px;color:rgba(255,255,255,0.6);line-height:1.5}
+.rb-btn{display:inline-block;margin-top:16px;padding:10px 24px;background:#14B8A6;color:#071a19;font-size:13px;font-weight:700;border-radius:8px}
+
+.rk{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.rk-p{font-size:14px;font-weight:800;color:rgba(255,255,255,0.4);width:24px;text-align:right}
+.rk-f{height:32px;border-radius:6px;display:flex;align-items:center;padding:0 14px}
+.rk-n{font-size:13px;font-weight:600;color:#071a19}
+.rk-rv{font-size:12px;color:rgba(255,255,255,0.4);margin-left:auto;padding-left:12px}
+
+.gauge{display:flex;justify-content:center}
+
+@media print{
+  html{scroll-snap-type:none}
+  .s{page-break-after:always;height:100vh}
+  @page{size:A4 landscape;margin:0}
+  body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+
+<!-- SLIDE 1 -->
+<section class="s s-c">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<h1 class="h-xl" style="max-width:900px">Quantos pacientes você perdeu essa semana sem saber?</h1>
+<span class="sn">01</span>
+</section>
+
+<!-- SLIDE 2 -->
+<section class="s s-c">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<p style="font-size:clamp(100px,15vw,180px);font-weight:800;color:#5EEAD4;line-height:1">46%</p>
+<p style="font-size:clamp(20px,3vw,28px);font-weight:600;color:rgba(255,255,255,0.8);margin-top:16px">das buscas no Google têm intenção local</p>
+<p style="font-size:13px;color:rgba(255,255,255,0.3);margin-top:8px">Fonte: Google</p>
+<p class="h-md accent" style="margin-top:48px">Quem não aparece, não existe.</p>
+<span class="sn">02</span>
+</section>
+
+<!-- SLIDE 3 -->
+<section class="s s-l">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<h2 class="h-lg" style="margin-bottom:12px">O perfil do Google é a nova fachada da clínica.</h2>
+<p class="sub" style="margin-bottom:48px">Mas a maioria dos profissionais de saúde:</p>
+<ul class="x-list">
+  <li><span class="ic cr">✕</span> Não responde reviews</li>
+  <li><span class="ic cr">✕</span> Não publica conteúdo</li>
+  <li><span class="ic cr">✕</span> Não monitora concorrentes</li>
+  <li><span class="ic cr">✕</span> Não sabe a posição no ranking</li>
+</ul>
+<span class="sn">03</span>
+</section>
+
+<!-- SLIDE 4 -->
+<section class="s s-c">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<p class="label">O custo de não fazer nada</p>
+<p style="font-size:18px;color:rgba(255,255,255,0.5);margin-bottom:8px">1 paciente perdido por semana</p>
+<p style="font-size:22px;color:rgba(255,255,255,0.65);margin-bottom:8px">= R$600 por mês em sessões</p>
+<p style="font-size:clamp(72px,12vw,120px);font-weight:800;color:#EF4444;line-height:1;margin:24px 0">R$7.200</p>
+<p style="font-size:20px;color:rgba(255,255,255,0.5)">por ano. Indo para o concorrente que aparece primeiro.</p>
+<span class="sn">04</span>
+</section>
+
+<!-- SLIDE 5 -->
+<section class="s s-c">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<p class="label">Score de Visibilidade</p>
+<h2 class="h-lg" style="margin-bottom:40px">O Destaka mede sua presença no Google</h2>
+<div class="gauge" data-score="47" data-size="220"></div>
+<p style="font-size:16px;font-weight:700;color:#FBBF24;margin-top:16px">Espaço para crescer</p>
+<p class="sub" style="margin-top:24px">Diagnóstico completo. Plano de ação automático.</p>
+<span class="sn">05</span>
+</section>
+
+<!-- SLIDE 6 -->
+<section class="s s-l">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<p class="label">Pilar 01</p>
+<h2 class="h-lg" style="margin-bottom:12px">5 posts por semana no seu Google</h2>
+<p class="sub" style="margin-bottom:36px">Personalizados para sua especialidade. Agendados automaticamente.</p>
+<div class="pc">
+  <div class="pci"><p class="tg">Educativo</p><p class="tt">Dor lombar: quando procurar um fisioterapeuta?</p></div>
+  <div class="pci"><p class="tg">Dica</p><p class="tt">Exercícios para fortalecer o core no dia a dia</p></div>
+  <div class="pci"><p class="tg">Informativo</p><p class="tt">Reabilitação pós-operatória: o que esperar</p></div>
+</div>
+<p style="font-size:15px;color:rgba(255,255,255,0.3);text-decoration:line-through;margin-top:36px">Social media só para isso: ~R$800/mês</p>
+<span class="sn">06</span>
+</section>
+
+<!-- SLIDE 7 -->
+<section class="s s-l">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<p class="label">Pilar 02</p>
+<h2 class="h-lg" style="margin-bottom:12px">Nenhuma avaliação fica sem resposta</h2>
+<p class="sub" style="margin-bottom:36px">Respostas profissionais com IA. Aprovação com 1 clique.</p>
+<div class="rb">
+  <p class="rb-s">★★★★★</p>
+  <p class="rb-t">"Excelente profissional, muito atencioso e dedicado!"</p>
+  <div class="rb-r">
+    <p class="rb-rl">Resposta gerada pelo Destaka</p>
+    <p class="rb-rt">Muito obrigado pela sua avaliação! É um prazer saber que sua experiência foi positiva. Seguimos buscando o melhor atendimento para você.</p>
+  </div>
+  <span class="rb-btn">Aprovar e publicar</span>
+</div>
+<p style="font-size:15px;color:rgba(255,255,255,0.3);text-decoration:line-through;margin-top:36px">Agência de reputação: ~R$500/mês</p>
+<span class="sn">07</span>
+</section>
+
+<!-- SLIDE 8 -->
+<section class="s s-l">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<div class="split">
+  <div class="sp-l">
+    <p class="label">Pilar 03</p>
+    <h2 class="h-lg" style="margin-bottom:12px">Mapa de visibilidade bairro a bairro</h2>
+    <p class="sub">Veja onde seus pacientes te encontram e onde encontram o concorrente.</p>
+    <p style="font-size:15px;color:rgba(255,255,255,0.3);text-decoration:line-through;margin-top:24px">Consultoria SEO local: ~R$1.200/mês</p>
+  </div>
+  <div class="sp-r">
+    <div class="geo">
+      <div class="gc gg">Recreio</div><div class="gc gy">Barra</div><div class="gc gr">Vargem Gr.</div><div class="gc gy">Jacarepaguá</div>
+      <div class="gc gg">Pontal</div><div class="gc gr">Taquara</div><div class="gc gy">Pechincha</div><div class="gc gg">Prainha</div>
+      <div class="gc gr">Freguesia</div><div class="gc gy">Gardênia</div><div class="gc gg">Anil</div><div class="gc gr">Curicica</div>
+      <div class="gc gy">Tanque</div><div class="gc gr">Camorim</div><div class="gc gg">Grumari</div><div class="gc gy">Vargem Pq.</div>
+    </div>
+  </div>
+</div>
+<span class="sn">08</span>
+</section>
+
+<!-- SLIDE 9 -->
+<section class="s s-l">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<p class="label">Pilar 04</p>
+<h2 class="h-lg" style="margin-bottom:12px">Monitoramento semanal dos concorrentes</h2>
+<p class="sub" style="margin-bottom:40px">Alertas quando alguém sobe. Previsão de quando você ultrapassa.</p>
+<div style="width:100%;max-width:600px">
+  <div class="rk"><span class="rk-p">1º</span><div class="rk-f" style="background:#4ADE80;width:85%"><span class="rk-n">Concorrente A</span></div><span class="rk-rv">230 reviews</span></div>
+  <div class="rk"><span class="rk-p">2º</span><div class="rk-f" style="background:#FBBF24;width:65%"><span class="rk-n">Concorrente B</span></div><span class="rk-rv">180 reviews</span></div>
+  <div class="rk"><span class="rk-p">3º</span><div class="rk-f" style="background:#EF4444;width:30%"><span class="rk-n">Você</span></div><span class="rk-rv">45 reviews</span></div>
+</div>
+<p style="font-size:15px;color:rgba(255,255,255,0.3);text-decoration:line-through;margin-top:36px">Competitive intelligence: ~R$300/mês</p>
+<span class="sn">09</span>
+</section>
+
+<!-- SLIDE 10: PAULA ANTES -->
+<section class="s s-l">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<div class="split">
+  <div class="sp-l">
+    <p class="label" style="color:#EF4444">Antes do Destaka</p>
+    <h2 class="h-lg" style="margin-bottom:6px">Paula Bacellar.</h2>
+    <p class="sub" style="margin-bottom:36px">Quiropraxia, Copacabana.</p>
+    <ul class="x-list">
+      <li><span class="ic cr">✕</span> Ranking: 9º lugar</li>
+      <li><span class="ic cr">✕</span> Algumas reviews sem resposta</li>
+      <li><span class="ic cr">✕</span> Nenhum post no Google</li>
+      <li><span class="ic cr">✕</span> Perfil com lacunas</li>
+    </ul>
+  </div>
+  <div class="sp-r" style="text-align:center">
+    <div class="gauge" data-score="47" data-size="200"></div>
+    <p style="font-size:15px;font-weight:700;color:#FBBF24;margin-top:12px">Espaço para crescer</p>
+  </div>
+</div>
+<span class="sn">10</span>
+</section>
+
+<!-- SLIDE 11: PAULA DEPOIS -->
+<section class="s s-l">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<div class="split">
+  <div class="sp-l">
+    <p class="label" style="color:#4ADE80">2 meses com o Destaka</p>
+    <h2 class="h-lg" style="margin-bottom:6px">Paula Bacellar.</h2>
+    <p class="sub" style="margin-bottom:36px">Quiropraxia, Copacabana.</p>
+    <ul class="x-list">
+      <li><span class="ic ck">✓</span> Ranking: 2º lugar</li>
+      <li><span class="ic ck">✓</span> 169 reviews (5.0 ★), todas respondidas</li>
+      <li><span class="ic ck">✓</span> 30+ posts publicados automaticamente</li>
+      <li><span class="ic ck">✓</span> 15 de 16 bairros no Top 3</li>
+    </ul>
+  </div>
+  <div class="sp-r" style="text-align:center">
+    <div class="gauge" data-score="85" data-size="200"></div>
+    <p style="font-size:15px;font-weight:700;color:#4ADE80;margin-top:12px">Perfil otimizado</p>
+  </div>
+</div>
+<span class="sn">11</span>
+</section>
+
+<!-- SLIDE 12: TRANSFORMAÇÃO -->
+<section class="s s-c">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<h2 class="h-lg" style="margin-bottom:8px">Resultado real. Mesma especialidade.</h2>
+<p class="sub" style="margin-bottom:48px">Em 60 dias. No piloto automático.</p>
+<div style="display:flex;align-items:center;gap:48px">
+  <div style="text-align:center"><div class="gauge" data-score="47" data-size="150"></div><p style="font-size:13px;font-weight:600;color:#FBBF24;margin-top:8px">Antes</p></div>
+  <span style="font-size:32px;color:rgba(255,255,255,0.2)">→</span>
+  <div style="text-align:center"><div class="gauge" data-score="85" data-size="150"></div><p style="font-size:13px;font-weight:600;color:#4ADE80;margin-top:8px">Depois</p></div>
+</div>
+<span class="sn">12</span>
+</section>
+
+<!-- SLIDE 13: EMPILHAMENTO -->
+<section class="s s-c" style="padding:60px 80px">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<div class="split" style="max-width:1000px">
+  <div class="sp-l">
+    <p class="label">O que você recebe</p>
+    <div class="val-row"><span class="val-n">Conteúdo automático</span><span class="val-p">R$800/mês</span></div>
+    <div class="val-row"><span class="val-n">Reviews com IA</span><span class="val-p">R$500/mês</span></div>
+    <div class="val-row"><span class="val-n">SEO local e geo-grid</span><span class="val-p">R$1.200/mês</span></div>
+    <div class="val-row" style="border-bottom:none"><span class="val-n">Inteligência competitiva</span><span class="val-p">R$300/mês</span></div>
+    <div style="border-top:2px solid rgba(255,255,255,0.12);margin-top:16px;padding-top:16px;display:flex;justify-content:space-between">
+      <span style="font-size:16px;color:rgba(255,255,255,0.4)">Total separado</span>
+      <span style="font-size:18px;font-weight:700;color:#EF4444;text-decoration:line-through">R$2.800/mês</span>
+    </div>
+  </div>
+  <div class="sp-r" style="text-align:center">
+    <p style="font-size:clamp(80px,12vw,120px);font-weight:800;color:#4ADE80;line-height:1">R$197</p>
+    <p style="font-size:20px;color:rgba(255,255,255,0.5);margin-top:4px">/mês</p>
+    <div style="display:inline-block;margin-top:20px;padding:8px 20px;background:rgba(74,222,128,0.12);border:1px solid rgba(74,222,128,0.25);border-radius:999px">
+      <span style="font-size:14px;font-weight:700;color:#4ADE80">Economia de 93%</span>
+    </div>
+  </div>
+</div>
+<span class="sn">13</span>
+</section>
+
+<!-- SLIDE 14: OFERTA -->
+<section class="s s-l">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<div class="split">
+  <div class="sp-l">
+    <p style="font-family:'Instrument Serif',serif;font-size:clamp(64px,10vw,96px);font-weight:400;color:#5EEAD4;line-height:1">R$197</p>
+    <p style="font-size:20px;color:rgba(255,255,255,0.5);margin-top:4px;margin-bottom:24px">por mês</p>
+    <p style="font-size:16px;color:rgba(255,255,255,0.5)">Sem fidelidade. Cancela quando quiser.</p>
+    <p style="font-size:16px;color:rgba(255,255,255,0.5)">Menos que 1 sessão de fisioterapia.</p>
+  </div>
+  <div class="sp-r">
+    <ul class="x-list">
+      <li><span class="ic ck">✓</span> Score de visibilidade</li>
+      <li><span class="ic ck">✓</span> 5 posts por semana</li>
+      <li><span class="ic ck">✓</span> Reviews com IA</li>
+      <li><span class="ic ck">✓</span> Mapa de bairros</li>
+      <li><span class="ic ck">✓</span> Concorrentes monitorados</li>
+      <li><span class="ic ck">✓</span> Alertas automáticos</li>
+      <li><span class="ic ck">✓</span> WhatsApp automático</li>
+    </ul>
+  </div>
+</div>
+<span class="sn">14</span>
+</section>
+
+<!-- SLIDE 15: CTA -->
+<section class="s s-c">
+<div class="logo"><svg width="24" height="28" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<h2 class="h-xl" style="max-width:800px;margin-bottom:24px">Vamos ativar o Destaka para você?</h2>
+<p class="sub" style="margin-bottom:64px">Em 48h seu perfil já começa a trabalhar por você.</p>
+<div class="cta-logo"><svg width="36" height="42" viewBox="0 0 72 84" fill="none"><path fill-rule="evenodd" d="M36 5C50.91 5 63 17.09 63 32C63 43.5 56.4 51.7 49.6 59.6C44.5 65.55 39.6 71.2 36 76C32.4 71.2 27.5 65.55 22.4 59.6C15.6 51.7 9 43.5 9 32C9 17.09 21.09 5 36 5Z M19.5 32C24 24.5 30 21 36 21C42 21 48 24.5 52.5 32C48 39.5 42 43 36 43C30 43 24 39.5 19.5 32Z" fill="#14B8A6"/><circle cx="36" cy="32" r="4.2" fill="#14B8A6"/></svg><span class="logo-t">Destaka</span><span class="logo-d"></span><span class="logo-v">Saúde</span></div>
+<span class="sn">15</span>
+</section>
+
+<script>
+// Score Gauge — exact math from ScoreGauge.tsx
+(function(){
+  var S=225,T=270;
+  function rad(d){return((d-90)*Math.PI)/180}
+  function p(cx,cy,r,d){return{x:cx+r*Math.cos(rad(d)),y:cy+r*Math.sin(rad(d))}}
+  function a(cx,cy,r,f,w){
+    if(w<=0)return'';
+    var s=p(cx,cy,r,f),e=p(cx,cy,r,f+w);
+    return'M '+s.x.toFixed(2)+' '+s.y.toFixed(2)+' A '+r+' '+r+' 0 '+(w>180?1:0)+' 1 '+e.x.toFixed(2)+' '+e.y.toFixed(2);
+  }
+  function c(s){return s>=70?'#4ADE80':s>=40?'#FBBF24':'#EF4444'}
+  function g(col){return col==='#4ADE80'?'rgba(74,222,128,0.5)':col==='#FBBF24'?'rgba(251,191,36,0.5)':'rgba(239,68,68,0.5)'}
+  document.querySelectorAll('.gauge').forEach(function(el){
+    var sc=parseInt(el.dataset.score)||0,sz=parseInt(el.dataset.size)||200;
+    var R=(sz/160)*60,CX=sz/2,CY=(sz/160)*82,H=(sz/160)*130;
+    var sw=(sc/100)*T,cl=c(sc),gl=g(cl);
+    var fs=Math.round((sz/160)*38),sfs=Math.round((sz/160)*11);
+    var id='g'+sc+sz;
+    el.innerHTML='<svg width="'+sz+'" height="'+H+'" viewBox="0 0 '+sz+' '+H+'" style="overflow:visible;display:block;margin:0 auto">'
+      +'<defs><filter id="'+id+'" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'
+      +'<path d="'+a(CX,CY,R,S,T)+'" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="12" stroke-linecap="round"/>'
+      +(sw>0?'<path d="'+a(CX,CY,R,S,sw)+'" fill="none" stroke="'+cl+'" stroke-width="12" stroke-linecap="round" filter="url(#'+id+')" style="filter:drop-shadow(0 0 8px '+gl+')"/>':'')
+      +'<text x="'+CX+'" y="'+(CY+10)+'" text-anchor="middle" fill="'+cl+'" font-size="'+fs+'" font-weight="800" font-family="Plus Jakarta Sans,sans-serif">'+sc+'</text>'
+      +'<text x="'+CX+'" y="'+(CY+28)+'" text-anchor="middle" fill="rgba(255,255,255,0.35)" font-size="'+sfs+'" font-weight="500" font-family="Plus Jakarta Sans,sans-serif">de 100</text>'
+      +'</svg>';
+  });
+})();
+</script>
+</body>
+</html>
