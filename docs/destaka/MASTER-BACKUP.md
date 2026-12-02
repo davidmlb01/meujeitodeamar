@@ -1,6 +1,65 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-02 (Fix checkout Stripe NCX. 4 commits. NCX assinou. Referral PAULA registrado.)
-**Status:** 2 clientes ativos (Paula + NCX). Score 85 Paula. Checkout Stripe 100% funcional (tax_id_collection + customer_update). Dashboard race condition corrigida. GBP API listLocations fix. **NCX pendente: completar onboarding + gbp_location_id correcao.**
+**Ultima atualizacao:** 2026-12-02 (QA completo dashboard: 25 bugs corrigidos. NCX desbloqueado. Zernio connect fix. 5 commits.)
+**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional (todos botoes auditados e corrigidos). NCX: onboarding completo, optimization_report gerado, gbp_location_id corrigido. **NCX pendente: clicar "Conectar ao Google" (Zernio) + "Reconectar agora" (token Google) para ativar posts e dados completos.**
+
+---
+
+## Sessao 2026-12-02 (tarde): QA Completo Dashboard + Desbloqueio NCX
+
+### NCX desbloqueado
+- Onboarding completado pelo cliente (lgpd_ai_consent true, 15:02 BRT)
+- gbp_location_id auto-corrigido para accounts/114473986095131773386/locations/16672036136718201450
+- gbp_profiles duplicado deletado (row com Place ID removida)
+- optimization_report gerado (3 descricoes, atributos, prioridades)
+- Score 21/100 (recalcula no proximo cron 3 AM)
+
+### Zernio connect fix
+- Causa raiz: ZernioApiError nao tem .status=409, tem .error='A profile with this externalId already exists'
+- getOrCreateProfile detecta ambos formatos agora
+- Banner: error handling adicionado (antes ficava mudo), copy corrigida
+
+### Fixes sistemicos (onboarding flow)
+- ensureSubscriber() checa onboardingComplete
+- Auth callback: subscriber sem lgpd vai para /onboarding
+- Diagnostico layout: subscriber sem lgpd vai para /onboarding
+- Optimizer: .single() trocado por .order().limit(1).maybeSingle()
+
+### QA completo dashboard (25 bugs)
+
+**7 criticos corrigidos:**
+- POST /api/posts/generate (antes 404)
+- PATCH /api/posts/settings (antes 404)
+- GET /api/users/export-data (antes 404)
+- POST /api/users/delete-account (antes 404)
+- Configuracoes: plan e tokenInvalid reais (antes hardcoded)
+- ProfileAlerts PATCH handler (antes 405)
+
+**6 high corrigidos:**
+- Concorrentes: discovery nunca disparava (hook chamava endpoint errado)
+- Otimizacoes: categorias com name fake (agora displayName only)
+- Otimizacoes: stale closure em handleApplyServices
+- Otimizacoes: warning state para applied_to_google=false
+- MobileNav: lock + subscriber check + link Configuracoes
+
+**12 medium corrigidos:**
+- Posts mode mapping, generate toast async, scheduledNext real
+- Reviews modal backdrop, toast sucesso publicar
+- Concorrentes error styling, auth callback next param
+- Otimizacoes autopilot toggle error feedback
+
+### Commits
+- 490fc74 fix: onboarding obrigatorio + optimizer resiliente + copy Zernio
+- 9795a23 fix: Zernio connect com try/catch + banner mostra erros
+- 86d9678 fix: Zernio getOrCreateProfile detecta 'already exists'
+- 5269af4 fix: QA audit - 25 bugs corrigidos em todas as abas
+- 74540f8 fix: 7 bugs restantes do QA audit - dashboard 100% funcional
+
+### Aprendizados
+153. ZernioApiError nao segue padrao HTTP status. Detectar por mensagem alem de .status
+154. QA de botoes deve verificar que endpoints existem, nao so que o frontend chama
+155. Hardcoded props (plan="free", tokenInvalid=false) sao bugs invisiveis
+156. Banners de conexao devem SEMPRE mostrar erros ao usuario
+157. MobileNav e Desktop sidebar devem compartilhar logica de lock/subscriber
 
 ---
 
