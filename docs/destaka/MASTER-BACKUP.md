@@ -1,6 +1,47 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-02 (sessao 3: pagina WhatsApp Business no dashboard + auditoria infraestrutura WA. 1 commit.)
-**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional. Nova pagina /dashboard/whatsapp para conexao WA Business. **Paula: amanha conectar WA Business via dashboard (Embedded Signup Meta).** NCX pendente: clicar "Reconectar agora" (token Google).
+**Ultima atualizacao:** 2026-12-03 (produto individualizado + optimizer real + admin view + badges imediatos. 7 commits.)
+**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional e individualizado por cliente. Optimizer gera descricoes personalizadas (nome, bairro, servicos, diferenciais). Concorrentes por org (migration 034). Auto-apply servicos no Google. **NCX: descricao atualizada com Recreio+Fernanda+servicos. Pendente: clicar "Reconectar agora".**
+
+---
+
+## Sessao 2026-12-03: Produto Individualizado + Optimizer Real
+
+### Principio de Individualizacao (permanente)
+Cada usuario e unico. Concorrentes sao da regiao do cliente. Otimizacoes usam servicos e diferenciais reais do onboarding. Posts usam vocabulario do vertical. Score reflete fotos reais. Servicos publicados automaticamente no Google. Nenhum dado e compartilhado entre clientes.
+
+### Optimizer corrigido
+- max_tokens 512→2048 (causa raiz: JSON truncado, fallback generico)
+- Prompt inclui org.services + org.differentials + bairro + nome
+- Fallback NUNCA sobrescreve relatorio personalizado existente
+- applied_sections preservado entre re-runs
+
+### Produto individualizado
+- Concorrentes por org: migration 034 (organization_id + competitor_snapshots)
+- Auto-apply servicos: publicados no Google via Zernio/auth callback automaticamente
+- Photo count: Places API fallback quando GBP API retorna 0
+- Admin view: getAuthOrg() respeita admin_view_org cookie (23+ APIs)
+- Badges imediatos: globalMutate apos aprovar post/publicar resposta
+
+### QA follow-up
+- delete-account aceita DELETE e POST
+- onboarding reviews.sync com organization_id
+
+### Commits
+- 33fb3ef fix: delete-account aceita DELETE e POST + reviews.sync com organization_id
+- c4f7f83 fix: optimizer usa services + differentials + metricas reais do audit
+- d148b6c fix: optimizer max_tokens 512→2048
+- 213ca3b feat: produto individualizado + auto-apply + photo fallback
+- 5be3b59 fix: migration 034 backfill corrigido
+- de3436d fix: getAuthOrg respeita admin_view_org cookie
+- d0445a0 fix: badges atualizam imediato + optimizer nao sobrescreve relatorio bom
+
+### Aprendizados
+162. max_tokens 512 insuficiente para JSON complexo. Usar 2048+ para prompts com JSON estruturado
+163. Optimizer nao deve sobrescrever personalizado com generico. Checar qualidade antes de salvar
+164. getAuthOrg e getDashboardContext devem ter MESMA logica de admin view
+165. Concorrentes por organization_id, nunca profile_id compartilhado
+166. applied_sections preservado entre re-runs (merge, nao overwrite)
+167. Badges via globalMutate, nao poll de 30s
 
 ---
 
