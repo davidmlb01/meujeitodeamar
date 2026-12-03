@@ -1,6 +1,57 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-03 (produto individualizado + optimizer real + admin view + badges imediatos. 7 commits.)
-**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional e individualizado por cliente. Optimizer gera descricoes personalizadas (nome, bairro, servicos, diferenciais). Concorrentes por org (migration 034). Auto-apply servicos no Google. **NCX: descricao atualizada com Recreio+Fernanda+servicos. Pendente: clicar "Reconectar agora".**
+**Ultima atualizacao:** 2026-12-03 tarde (referral tracking resiliente + QA admin 20+ bugs + GA4 fix + WhatsApp setup. 14 commits no dia.)
+**Status:** 2 clientes ativos (Paula + NCX). Referral Paula→NCX registrado (pending, ativa na 2a mensalidade). Admin dashboard corrigido: metricas reais, GA4 funcionando, tabela so pagantes, donut com conversao correta. **Pendentes: NCX clicar "Reconectar agora". Paula completar WhatsApp Business via Kapso.**
+
+---
+
+## Sessao 2026-12-03 (tarde): Referral + QA Admin + GA4
+
+### Referral tracking (bug critico resolvido)
+- Indicacao Paula→NCX nao aparecia (referrals table vazia, cookie perdido)
+- Fix: referred_by_code salvo na org no signup (migration 035)
+- Fix: checkout usa org como fallback quando cookie ausente
+- Fix: webhook garante public.users via upsert (FK)
+- DB manual: NCX inserido em public.users + referral criado
+
+### QA admin (20+ bugs)
+- Donut: 0% → conversao real (pagantes/total orgs)
+- "Free" → "Lead" (nao existe plano free)
+- Tabela: so pagantes (leads removidos)
+- Alert bar: clicavel (scroll para clientes)
+- Activation rate: === true (antes contava false)
+- MRR: lgpd_consent_date (antes created_at inflava)
+- Score evolution: orgs unicas (antes snapshots duplicados)
+- Broken tokens: so orgs ativas
+- KPI leads: total real (antes max 20)
+- Indicacoes clientes: tabela completa com nomes
+
+### GA4 (nunca funcionou desde o lancamento)
+- send_page_view: false + gtag('config') em vez de gtag('event', 'page_view')
+- Service account adicionado como Leitor na propriedade
+- Property ID \n literal stripado
+- Sessions como fallback ate pageViews acumularem
+
+### WhatsApp Business (Kapso)
+- Setup link coexistence criado (ID: adc473ec)
+- Paula precisa completar autorizacao
+
+### Commits
+- e274785 fix: referral tracking resiliente + NCX indicacao corrigida
+- 6171f3d fix: admin indicacoes com detalhes + GA4 mostra dados reais
+- fe836d1 fix: QA admin 7 bugs em metricas e dados
+- a6ae1b8 fix: donut 0% + Free→Lead + alert clicavel + tabela todos
+- 4dbb4d1 fix: GA4 property ID strip literal \n
+- 70e66f0 fix: tabela clientes so pagantes
+- e2eaa6d fix: GA4 page views nunca registrados + sessions fallback
+
+### Aprendizados
+168. Cookie httpOnly nao e confiavel como unico tracking. Persistir na org
+169. public.users pode nao ser populado por trigger. Upsert no auth callback
+170. GA4 API retorna 200 com 0 rows sem acesso (nao 403)
+171. gtag('config') NAO envia pageview. Precisa gtag('event', 'page_view')
+172. Env vars Vercel com \n literal: .replace(/\\n/g, '').trim()
+173. subscription_status null = lead, nunca misturar com pagantes
+174. Admin precisa QA periodico. Metricas erradas passam despercebidas
 
 ---
 
