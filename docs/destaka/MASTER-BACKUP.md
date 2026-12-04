@@ -1,28 +1,39 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-04 (QA completo + token fix + mapa NCX. ~40 bugs corrigidos em 12 commits. Regra Zero formalizada.)
-**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional. Token renova automaticamente. Mapa funcionando para ambos. Admin corrigido. **Pendentes: Paula completar WhatsApp Business via Kapso. Bugs medios restantes do QA (10 endpoints sem getAuthOrg, score divergencia dashboard/diagnostico).**
+**Ultima atualizacao:** 2026-12-04 (QA completo finalizado. ~60 bugs em 13 commits. Zero pendentes de QA.)
+**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional e individualizado. Todos endpoints com getAuthOrg (admin view-as 100%). Score unificado. Token auto-renova. Plano real do Stripe. gmb/description implementado. Regra Zero formalizada. **Pendente: Paula completar WhatsApp Business via Kapso.**
 
 ---
 
-## Sessao 2026-12-04: Token Status + Mapa NCX
+## Sessao 2026-12-04: QA Completo Finalizado (3 rounds, ~60 bugs total)
 
-### Token status
-- /api/users/status nao renovava token (so validava, retornava invalido)
-- Agora usa getValidTokenForOrg (renova automaticamente) + getAuthOrg (admin view-as)
+### Round 1: Token + Mapa
+- Token auto-renova via getValidTokenForOrg
+- Mapa NCX: geo_snapshot + gmb_profiles legado + RLS fix
 
-### Mapa NCX
-- geo_snapshots vazio → criado (Recreio centro, Barra + Vargem Grande)
-- gmb_profiles legado criado (FK de geo_snapshots)
-- /api/dashboard/map → admin client (RLS bloqueava admin view-as)
+### Round 2: 15 bugs
+- Score unificado (dashboard = diagnostico = scorer.ts)
+- Categorias alinhadas, sem_resposta_count corrigido
+- applied_sections persiste, trackPurchase dedup
+- checkout bypass via cookie httpOnly
+- 5 endpoints migrados para getAuthOrg
+- gbp-audit itera accounts, instagram-rewriter dedup
+
+### Round 3: 7 bugs
+- 3 endpoints migrados para getAuthOrg (posts/approve, reviews/[id], reports/send)
+- Configuracoes plano real Stripe (antes hardcoded)
+- gmb/description implementado (antes stub)
+- Auto mode confirmado consistente
 
 ### Commits
-- f7bf1d1 fix: token status usa getAuthOrg + renova automaticamente
-- debd262 fix: mapa usa admin client para bypassar RLS no view-as
+- f7bf1d1, debd262, a869ba3, 9783b83
 
 ### Aprendizados
-180. /api/users/status precisa renovar token, nao so validar
-181. RLS + admin view-as: usar admin client quando query filtra por org_id
-182. geo_snapshots FK para gmb_profiles (legada), nao gbp_profiles
+180. Token status precisa renovar, nao so validar
+181. RLS + admin view-as: usar admin client
+182. geo_snapshots FK para gmb_profiles (legada)
+183. Score deve ter fonte unica (scorer.ts)
+184. Stubs de API sobrevivem meses sem ninguem notar
+185. Todos endpoints devem usar getAuthOrg
 
 ---
 
