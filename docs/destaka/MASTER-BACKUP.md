@@ -1,6 +1,49 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-03 tarde (referral tracking resiliente + QA admin 20+ bugs + GA4 fix + WhatsApp setup. 14 commits no dia.)
-**Status:** 2 clientes ativos (Paula + NCX). Referral Paula→NCX registrado (pending, ativa na 2a mensalidade). Admin dashboard corrigido: metricas reais, GA4 funcionando, tabela so pagantes, donut com conversao correta. **Pendentes: NCX clicar "Reconectar agora". Paula completar WhatsApp Business via Kapso.**
+**Ultima atualizacao:** 2026-12-04 (QA completo dashboard+auth+Inngest+APIs. ~35 bugs corrigidos em 9 commits. Regra Zero formalizada.)
+**Status:** 2 clientes ativos (Paula + NCX). QA completo: criticos resolvidos (prefill lgpd, Zernio isolation, delete cancela Stripe, product-verifier, LGPD export, checkout idempotencia). Altos resolvidos (subscription filter, city hardcode, hasWebsite/lastPostDaysAgo reais, score cap, alerts reais). **Pendentes: NCX token Google expirando. Paula completar WhatsApp Business via Kapso.**
+
+---
+
+## Sessao 2026-12-03/04: QA Completo (~35 bugs, 9 commits)
+
+### Criticos (11)
+- Prefill lgpd false → === true
+- Onboarding dispara competitors.discover
+- Zernio callback filtra por org do usuario (antes conectava todas)
+- Zernio open redirect fix (URL parsing)
+- Delete account cancela Stripe + valida confirm
+- checkout.session.completed idempotencia
+- product-verifier tabelas/colunas corrigidas
+- Inngest sends com await
+- LGPD export-data rota criada
+- Atributos onboarding warning se gbp_profile nao existe
+
+### Altos (19)
+- post-generator e review-solicitation filtram subscription_status=active
+- instagram-rewriter city real (antes Rio hardcoded)
+- geo-expansion-engine insere post em posts table
+- WhatsApp sequence trigger deduplicado
+- review-monitor usa org_id do evento
+- geo-grid-tracker weekStart calcula segunda
+- competitor-monitor cron domingo→segunda
+- scheduled-post-publisher janela 7 dias
+- dashboard/gap filtro org + removido 170 hardcode
+- plan/surpass organization_id (antes profile_id)
+- profile/alerts implementacao real
+- hasWebsite/lastPostDaysAgo dados reais
+- score cap 100
+- onboarding-data-bootstrap.ts deletado
+
+### Commits
+- 253f759 fix: QA completo 28 bugs em auth, dashboard, Inngest, APIs
+- 4d60383 fix: alerts real + hasWebsite/lastPostDaysAgo + score cap
+
+### Aprendizados
+175. QA com agents paralelos por area e mais eficiente
+176. product-verifier pode consultar tabelas inexistentes sem erro de build
+177. Stubs de API passam despercebidos por meses
+178. Inngest functions sem subscription filter processam ex-clientes
+179. Codigo morto precisa ser deletado, nao so desregistrado
 
 ---
 
