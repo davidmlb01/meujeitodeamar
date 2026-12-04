@@ -1,6 +1,28 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-04 (QA completo dashboard+auth+Inngest+APIs. ~35 bugs corrigidos em 9 commits. Regra Zero formalizada.)
-**Status:** 2 clientes ativos (Paula + NCX). QA completo: criticos resolvidos (prefill lgpd, Zernio isolation, delete cancela Stripe, product-verifier, LGPD export, checkout idempotencia). Altos resolvidos (subscription filter, city hardcode, hasWebsite/lastPostDaysAgo reais, score cap, alerts reais). **Pendentes: NCX token Google expirando. Paula completar WhatsApp Business via Kapso.**
+**Ultima atualizacao:** 2026-12-04 (QA completo + token fix + mapa NCX. ~40 bugs corrigidos em 12 commits. Regra Zero formalizada.)
+**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional. Token renova automaticamente. Mapa funcionando para ambos. Admin corrigido. **Pendentes: Paula completar WhatsApp Business via Kapso. Bugs medios restantes do QA (10 endpoints sem getAuthOrg, score divergencia dashboard/diagnostico).**
+
+---
+
+## Sessao 2026-12-04: Token Status + Mapa NCX
+
+### Token status
+- /api/users/status nao renovava token (so validava, retornava invalido)
+- Agora usa getValidTokenForOrg (renova automaticamente) + getAuthOrg (admin view-as)
+
+### Mapa NCX
+- geo_snapshots vazio → criado (Recreio centro, Barra + Vargem Grande)
+- gmb_profiles legado criado (FK de geo_snapshots)
+- /api/dashboard/map → admin client (RLS bloqueava admin view-as)
+
+### Commits
+- f7bf1d1 fix: token status usa getAuthOrg + renova automaticamente
+- debd262 fix: mapa usa admin client para bypassar RLS no view-as
+
+### Aprendizados
+180. /api/users/status precisa renovar token, nao so validar
+181. RLS + admin view-as: usar admin client quando query filtra por org_id
+182. geo_snapshots FK para gmb_profiles (legada), nao gbp_profiles
 
 ---
 
