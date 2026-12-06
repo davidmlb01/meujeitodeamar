@@ -1,6 +1,44 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-06 (WhatsApp setup fix + QA round 3. 14 commits, ~60 bugs. Zero pendentes de QA.)
-**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional e individualizado. Todos endpoints com getAuthOrg. Score unificado. Token auto-renova. Plano real Stripe. gmb/description implementado. Regra Zero formalizada. **Pendente: Paula completar WhatsApp Business (permitir popups, tentar novamente pelo dashboard).**
+**Ultima atualizacao:** 2026-12-06 (sessao 2: fix LGPD, RLS, categories, score cap ranking, optimizer preserva historico. 5 commits.)
+**Status:** 2 clientes ativos (Paula + NCX). Score so chega a 100 se for 1o lugar. SWR cache isolado por org (fix LGPD). Categorias Places API filtradas. Optimizer preserva applied_sections. **Pendente: Paula completar WhatsApp Business.**
+
+---
+
+## Sessao 2026-12-06 (sessao 2): Fix LGPD + Score + Optimizer
+
+### LGPD fix critico
+- SWR cache vazava dados entre clientes ao trocar via admin view-as
+- DashboardSWRProvider com key={orgId} reseta cache por org
+- Commits: 81d9e02
+
+### RLS fix
+- Concorrentes e ranking nao apareciam (RLS bloqueava user client)
+- APIs /api/competitors e /api/dashboard/ranking trocadas para admin client
+- Commit: 11bd4c0
+
+### Categories Places API
+- types genericos (establishment, point_of_interest) removidos
+- Traducao automatica (physiotherapist -> Fisioterapeuta)
+- 16 concorrentes corrigidos no banco
+- Commit: 9fe6858
+
+### Score cap por ranking
+- Score so chega a 100 se for 1o lugar na keyword primaria
+- 2o: cap 95, 3o: 90, 4-5o: 85, 6+: 80
+- Projecao na UI tambem limitada a 100
+- Commit: dfbfb29
+
+### Optimizer preserva historico
+- Re-rodar optimizer preserva applied_sections e rejected_sections
+- Descricao so auto-aplica se nunca foi aplicada/rejeitada
+- Commit: 65170e1
+
+### Aprendizados
+162. NUNCA re-rodar optimizer sem preservar applied_sections/rejected_sections. Sobrescrever = pedir ao cliente para refazer coisas ja feitas. REGRA ABSOLUTA
+163. SWR cache usa URL como chave. Dois clientes na mesma URL = dados cruzados. FIX: SWRConfig com key={orgId}
+164. Admin client (service_role) remove safety net de RLS. Toda query DEVE ter .eq('organization_id', orgId)
+165. Google Places API types (establishment, point_of_interest) NAO sao categorias GBP. Filtrar SEMPRE
+166. Score 0-100 NUNCA pode ultrapassar 100. E so chega a 100 quando o usuario for 1o no ranking
 
 ---
 
