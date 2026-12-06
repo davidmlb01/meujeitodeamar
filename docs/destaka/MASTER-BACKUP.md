@@ -1,6 +1,28 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-04 (QA completo finalizado. ~60 bugs em 13 commits. Zero pendentes de QA.)
-**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional e individualizado. Todos endpoints com getAuthOrg (admin view-as 100%). Score unificado. Token auto-renova. Plano real do Stripe. gmb/description implementado. Regra Zero formalizada. **Pendente: Paula completar WhatsApp Business via Kapso.**
+**Ultima atualizacao:** 2026-12-06 (WhatsApp setup fix + QA round 3. 14 commits, ~60 bugs. Zero pendentes de QA.)
+**Status:** 2 clientes ativos (Paula + NCX). Dashboard 100% funcional e individualizado. Todos endpoints com getAuthOrg. Score unificado. Token auto-renova. Plano real Stripe. gmb/description implementado. Regra Zero formalizada. **Pendente: Paula completar WhatsApp Business (permitir popups, tentar novamente pelo dashboard).**
+
+---
+
+## Sessao 2026-12-06: WhatsApp Setup Fix + QA Round 3
+
+### WhatsApp Business
+- Setup link: `allowed_connection_types: ['coexistence']` (antes mostrava 2 opcoes)
+- Paula tentou conectar, "Conectando..." travou (popup blocker)
+- Novo link gerado, pendente reconexao
+
+### QA Round 3
+- posts/approve, reviews/[id], reports/send → getAuthOrg
+- Plano real Stripe (antes hardcoded 'free')
+- gmb/description implementado (antes stub)
+
+### Commits
+- 9783b83 fix: QA round 3 - endpoints migrados + Stripe plan + gmb/description
+- 6332ecb fix: WhatsApp setup link restrito a coexistence only
+
+### Aprendizados
+186. Kapso setup link sem allowed_connection_types mostra opcoes confusas
+187. Meta Embedded Signup abre em popup, bloqueador trava o fluxo
 
 ---
 
