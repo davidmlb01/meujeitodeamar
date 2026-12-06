@@ -1,6 +1,44 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-06 (sessao 2: fix LGPD, RLS, categories, score cap ranking, optimizer preserva historico. 5 commits.)
-**Status:** 2 clientes ativos (Paula + NCX). Score so chega a 100 se for 1o lugar. SWR cache isolado por org (fix LGPD). Categorias Places API filtradas. Optimizer preserva applied_sections. **Pendente: Paula completar WhatsApp Business.**
+**Ultima atualizacao:** 2026-12-06 (sessao 2 completa: 8 commits. LGPD fix, RLS fix 3 tabelas, score cap ranking, reviews sync, 9 concorrentes lixo removidos.)
+**Status:** 2 clientes ativos (Paula 189 reviews, NCX). Score cap por ranking (so 100 se 1o). SWR isolado por org. google_review_count sync automatico. 7 concorrentes reais da Paula (lixo removido). **Pendente: filtro especialidade na discovery, previsao ultrapassagem UX, WhatsApp Business Paula.**
+
+---
+
+## Sessao 2026-12-06 (sessao 2 - completa)
+
+### Fixes deployados (8 commits)
+1. **LGPD** (81d9e02): SWR cache isolado por org via DashboardSWRProvider
+2. **RLS concorrentes** (11bd4c0): /api/competitors com admin client
+3. **RLS ranking** (11bd4c0): /api/dashboard/ranking com admin client
+4. **RLS reviews** (8e52cd3): /api/reviews com admin client
+5. **Categories** (9fe6858): filtro types genericos Places API + traducao
+6. **Score cap** (dfbfb29): so 100 se 1o lugar (2o:95, 3o:90, 4-5:85, 6+:80)
+7. **Review count sync** (d9f4e91): score-calculator sincroniza google_review_count
+8. **Competitor-monitor** (f286e68): conta reviews reais da tabela
+
+### Dados corrigidos no banco
+- Paula google_review_count: 170 -> 189
+- Paula competitor_snapshot hoje: 170 -> 189
+- Paula optimization_report: applied_sections restaurado (description, attributes, categories, services)
+- 9 concorrentes irrelevantes deletados (agencias, coworking, shopping)
+- 16 concorrentes categories traduzidos (types -> portugues)
+
+### Aprendizados 162-170
+162. NUNCA re-rodar optimizer sem preservar applied_sections
+163. SWR cache por URL cruza dados entre clientes. Fix: key={orgId}
+164. Admin client remove RLS safety net. Sempre .eq('organization_id', orgId)
+165. Places API types nao sao categorias GBP. Filtrar sempre
+166. Score nunca > 100. So 100 se 1o no ranking
+167. google_review_count deve ter sync automatico, nunca depender de onboarding
+168. competitor-monitor deve usar contagem real (tabela reviews)
+169. Discovery pega negocios aleatorios. PRECISA filtro por especialidade (PENDENTE)
+170. Previsao ultrapassagem sem nome do concorrente = UX confusa (PENDENTE)
+
+### Pendente proxima sessao
+1. Filtro especialidade na discovery de concorrentes
+2. Previsao ultrapassagem: mostrar nome do concorrente
+3. WhatsApp Business Paula (coexistencia Meta)
+4. Validar grafico velocidade apos fixes
 
 ---
 
