@@ -1,6 +1,36 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-07 (7 fixes: WhatsApp connection flow + 3 pendencias zeradas.)
-**Status:** 2 clientes ativos (Paula 189 reviews, NCX). Paula: 199 buscas, 65 Maps, 38 contatos, 27% conversao. Score cap por ranking. SWR isolado por org. 7 concorrentes reais. Discovery com filtro por especialidade. Previsao com nome do concorrente. Grafico velocidade sanitizado. **Zero pendencias tecnicas. Paula: tentar reconectar WhatsApp.**
+**Ultima atualizacao:** 2026-12-07 (sessao 2: fix critico WhatsApp templates. TODOS os 7 templates falhavam desde o lancamento.)
+**Status:** 2 clientes ativos (Paula 189 reviews, NCX). WhatsApp templates corrigidos e funcionando (testado: David, Paula, NCX receberam). Score cap por ranking. SWR isolado por org. Discovery com filtro por especialidade.
+
+---
+
+## Sessao 2026-12-07 (sessao 2): Fix WhatsApp Templates
+
+### Bug critico descoberto e corrigido
+- TODOS os 7 templates de onboarding/acao falhavam com erro 100 "Invalid parameter"
+- Causa: buildParams enviava `link` como parametro do body, mas botoes da Meta tem URLs ESTATICAS
+- Meta rejeitava silenciosamente. Nenhuma mensagem WA foi entregue desde o lancamento
+- Verificado via API Kapso: zero mensagens outbound no historico
+
+### Templates corrigidos (commit 97c2a32)
+| Template | Antes | Depois |
+|----------|-------|--------|
+| destaka_boas_vindas | 2 params (nome, link) | 1 param (nome) |
+| destaka_reconectar | 2 params (nome, link) | 1 param (nome) |
+| destaka_nova_avaliacao | 4 params | 3 params (nome, rating, autor) |
+| destaka_avaliacao_negativa | 4 params | 3 params (nome, rating, autor) |
+| destaka_posts_pendentes | 3 params | 2 params (nome, quantidade) |
+| destaka_resumo_mensal | 4 params | 3 params (nome, score_ini, score_atual) |
+| destaka_checkin | 1 param | 1 param (ja correto) |
+
+### Envio manual confirmado
+- David: accepted e recebido
+- Paula: accepted
+- NCX (Fernanda): accepted
+
+### Aprendizados
+171. Templates Meta tem botoes com URLs ESTATICAS. NUNCA enviar link como body param. Sempre verificar estrutura real via API /message_templates
+172. Kapso nao envia para o proprio numero remetente (erro 100). Testar com numero externo
 
 ---
 
