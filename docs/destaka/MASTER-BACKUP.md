@@ -1,6 +1,31 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-06 (sessao 2 completa: 8 commits. LGPD fix, RLS fix 3 tabelas, score cap ranking, reviews sync, 9 concorrentes lixo removidos.)
-**Status:** 2 clientes ativos (Paula 189 reviews, NCX). Score cap por ranking (so 100 se 1o). SWR isolado por org. google_review_count sync automatico. 7 concorrentes reais da Paula (lixo removido). **Pendente: filtro especialidade na discovery, previsao ultrapassagem UX, WhatsApp Business Paula.**
+**Ultima atualizacao:** 2026-12-06 (sessao 3: WhatsApp coexistence fix + solicitacoes de contato corrigido.)
+**Status:** 2 clientes ativos (Paula 189 reviews, NCX). Paula: 199 buscas, 65 Maps, 38 contatos, 27% conversao. Score cap por ranking. SWR isolado por org. 7 concorrentes reais. **Pendente: Paula completar WhatsApp Business (permitir popups). Filtro especialidade discovery. Previsao ultrapassagem UX.**
+
+---
+
+## Sessao 2026-12-06 (sessao 3): WhatsApp + Solicitacoes de Contato
+
+### WhatsApp Business
+- Setup link: allowed_connection_types: ['coexistence'] (antes 2 opcoes confusas)
+- Paula tentou, "Conectando..." travou (popup blocker)
+- Pendente reconexao
+
+### Solicitacoes de contato
+- Card mostrava 0 (so ligacoes). Corrigido: soma direcoes + ligacoes + site
+- Paula: 38 solicitacoes (antes "Disponivel em breve")
+
+### Performance Paula
+- 199 buscas (+59%), 65 Maps (+72.7%), 38 contatos, 4 site
+- 81 pessoas/semana, 22 contatos, 27% conversao
+
+### Commits
+- 6332ecb fix: WhatsApp setup link restrito a coexistence only
+- 80db881 fix: solicitacoes de contato soma direcoes + ligacoes
+
+### Aprendizados
+188. Solicitacoes de contato = direcoes + ligacoes + site (nao so telefone)
+189. Kapso sem allowed_connection_types mostra opcoes confusas
 
 ---
 
