@@ -1,6 +1,35 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-06 (sessao 3: WhatsApp coexistence fix + solicitacoes de contato corrigido.)
-**Status:** 2 clientes ativos (Paula 189 reviews, NCX). Paula: 199 buscas, 65 Maps, 38 contatos, 27% conversao. Score cap por ranking. SWR isolado por org. 7 concorrentes reais. **Pendente: Paula completar WhatsApp Business (permitir popups). Filtro especialidade discovery. Previsao ultrapassagem UX.**
+**Ultima atualizacao:** 2026-12-07 (7 fixes: WhatsApp connection flow + 3 pendencias zeradas.)
+**Status:** 2 clientes ativos (Paula 189 reviews, NCX). Paula: 199 buscas, 65 Maps, 38 contatos, 27% conversao. Score cap por ranking. SWR isolado por org. 7 concorrentes reais. Discovery com filtro por especialidade. Previsao com nome do concorrente. Grafico velocidade sanitizado. **Zero pendencias tecnicas. Paula: tentar reconectar WhatsApp.**
+
+---
+
+## Sessao 2026-12-07: WhatsApp Connection Flow + 3 Pendencias
+
+### WhatsApp Connection Flow (4 bugs)
+1. **connection_changed nunca parseado** (231a27c): KapsoReviewProvider agora detecta eventos de conexao por type/status
+2. **Redirect ?connected=true ignorado** (231a27c): WhatsAppContent mostra "Conectando..." com auto-reload 3s, ou tela de falha com retry
+3. **Popup bloqueado sem feedback** (231a27c): window.open verifica retorno null, avisa usuario
+4. **Catch silencioso** (231a27c): ShadowState e DisconnectedState exibem erro
+
+### Filtro especialidade discovery (71f6c1c)
+- PlacesClient.filterByVertical() filtra pos-busca por types da vertical
+- Categories traduzidos (PT-BR) no competitor-monitor
+- Mapa: health, veterinary_care, lawyer, accounting, real_estate, gym, beauty_salon, restaurant
+
+### Previsao ultrapassagem UX (71f6c1c)
+- Nome completo do concorrente (antes truncava 3 palavras)
+- "Ultrapassar Studio Jun em ~X semanas/meses"
+
+### Grafico velocidade (71f6c1c)
+- Sanitiza snapshots historicos com count=0 antes de count>0
+
+### Aprendizados 190-194
+190. Kapso envia eventos de conexao com type/status fora de `message`. Parser deve tratar antes
+191. window.open apos await fetch pode ser bloqueado. Verificar retorno null
+192. useSearchParams no App Router exige Suspense boundary
+193. Places API retorna por keyword match mesmo sem type correto. Filtro pos-busca essencial
+194. Snapshots historicos corrompidos distorcem velocidade. Sanitizar series temporais
 
 ---
 
