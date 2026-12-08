@@ -1,6 +1,6 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-08 (sessao 3: NCX completa. Bairro obrigatorio, JSON repair, posts_status_check constraint fix.)
-**Status:** 2 clientes ativos (Paula 189 reviews, NCX Recreio). Bairro obrigatorio em todo conteudo. JSON repair pra Haiku. Post-generator desbloqueado (constraint fix). 5 posts NCX esta semana. Keywords com bairro. Geo-grid com fallback coords.
+**Ultima atualizacao:** 2026-12-08 (sessao 3 final: 11 posts NCX publicados no Google, photo_suggestion fix, publisher desbloqueado.)
+**Status:** 2 clientes ativos (Paula 189 reviews, NCX Recreio 11 posts publicados). Bairro obrigatorio em todo conteudo. JSON repair pra Haiku. Post-generator + publisher desbloqueados (constraint + photo_suggestion fixes). Keywords com bairro. Geo-grid com fallback coords.
 
 ---
 
@@ -32,13 +32,22 @@
 - Atributos genericos removidos do fallback
 - Admin optimizer retorna fallback_reason
 
+### scheduled-post-publisher fix (causa raiz dos "Falhou")
+- photo_suggestion continha descricao de texto ("foto do consultorio..."), NAO URL
+- Zernio recebia texto como media URL e rejeitava: "Invalid media URL"
+- TODOS os posts gerados por IA falhavam na publicacao por isso
+- Fix: so passa URLs reais (http...) pro Zernio, ignora descricoes de texto
+- 7 posts que estavam "Falhou" republicados com sucesso
+- retrigger scope=content agora inclui scheduled-post-publisher
+
 ### Dados NCX corrigidos
-- 5 posts semana (3 publicados + 2 agendados), todos do Instagram com Recreio
+- 11 posts publicados no Google (zero falhas), 3 agendados
+- 9 keywords atualizadas pra Recreio dos Bandeirantes
 - Geo-grid snapshot: "fisioterapia Recreio dos Bandeirantes"
 - Optimization report LLM real: 3 descricoes, 3 atributos, 2 categorias, 5 servicos
 
 ### Commits
-af6b419, c4f17a7, 6a10ad7, dba52e5, db77c87, 1090a59, 04aa320, 6cd45dc, ec205b2, 3185ebe, 44568cb, 8506099, a59765e
+af6b419, c4f17a7, 6a10ad7, dba52e5, db77c87, 1090a59, 04aa320, 6cd45dc, ec205b2, 3185ebe, 44568cb, 8506099, a59765e, 609cac2, 21d6734
 
 ### Aprendizados
 190. JSON de Haiku tem newlines em strings. Sempre JSON repair antes de parsear
@@ -47,6 +56,8 @@ af6b419, c4f17a7, 6a10ad7, dba52e5, db77c87, 1090a59, 04aa320, 6cd45dc, ec205b2,
 193. Bairro > cidade pra SEO local. Obrigatorio em descricoes, posts, keywords, servicos
 194. Endereco brasileiro: split por " - ", 2o segmento antes da virgula = bairro
 195. Instagram sync antes do post-generator (sequencial, nao paralelo)
+196. photo_suggestion e DESCRICAO DE TEXTO, nao URL. Validar com startsWith('http') antes de passar pra Zernio
+197. Posts "Falhou" na UI = publisher tentou publicar mas photo_suggestion texto causava "Invalid media URL" no Zernio
 
 ---
 
