@@ -1,6 +1,52 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-07 (sessao 2: fix critico WhatsApp templates. TODOS os 7 templates falhavam desde o lancamento.)
-**Status:** 2 clientes ativos (Paula 189 reviews, NCX). WhatsApp templates corrigidos e funcionando (testado: David, Paula, NCX receberam). Score cap por ranking. SWR isolado por org. Discovery com filtro por especialidade.
+**Ultima atualizacao:** 2026-12-08 (sessao 3: NCX completa. Bairro obrigatorio, JSON repair, posts_status_check constraint fix.)
+**Status:** 2 clientes ativos (Paula 189 reviews, NCX Recreio). Bairro obrigatorio em todo conteudo. JSON repair pra Haiku. Post-generator desbloqueado (constraint fix). 5 posts NCX esta semana. Keywords com bairro. Geo-grid com fallback coords.
+
+---
+
+## Sessao 2026-12-07 (sessao 3): NCX Completa, 11 Commits
+
+### Bairro obrigatorio
+- Descricoes: prompt reforça OBRIGATORIO bairro. Fallback usa bairro+cidade
+- Posts: todos os tipos incluem bairro (antes so tipo 'bairro'). Vizinhos: Barra, Vargem Grande, Vargem Pequena, Grumari, Guaratiba
+- Keywords NCX: 9 atualizadas de "Rio de Janeiro" para "Recreio dos Bandeirantes"
+- Extracao em 3 camadas: sublocality > parse endereco > lista conhecida
+
+### JSON repair (causa raiz do fallback)
+- Haiku gerava JSON com newlines dentro de strings, parse falhava
+- Optimizer caia no fallback generico 100% das vezes pro NCX
+- Fix: 2 tentativas de parse com cleanup progressivo
+- Aplicado no optimization-engine E post-generator-engine
+
+### posts_status_check (causa raiz do post-generator quebrado)
+- CHECK constraint so aceitava: published, approved, rejected
+- Codigo insere com 'scheduled' e 'pending' que eram rejeitados silenciosamente
+- Post-generator quebrado TODA segunda desde que constraint foi alterado
+- Migration 036: aceita draft, pending, scheduled, published, approved, rejected, failed
+
+### Outros fixes
+- estimateScoreBoost: 11 -> 6 pts max (inflado)
+- MapCard: mostra mapa com 1 zona (antes "area de servico")
+- geo-grid-tracker: fallback coords via geo_snapshots
+- retrigger: scope=content (instagram sync + post generator)
+- Atributos genericos removidos do fallback
+- Admin optimizer retorna fallback_reason
+
+### Dados NCX corrigidos
+- 5 posts semana (3 publicados + 2 agendados), todos do Instagram com Recreio
+- Geo-grid snapshot: "fisioterapia Recreio dos Bandeirantes"
+- Optimization report LLM real: 3 descricoes, 3 atributos, 2 categorias, 5 servicos
+
+### Commits
+af6b419, c4f17a7, 6a10ad7, dba52e5, db77c87, 1090a59, 04aa320, 6cd45dc, ec205b2, 3185ebe, 44568cb, 8506099, a59765e
+
+### Aprendizados
+190. JSON de Haiku tem newlines em strings. Sempre JSON repair antes de parsear
+191. CHECK constraints bloqueiam silenciosamente. Testar inserts com todos os status do codigo
+192. Fallback nao deve ter sugestoes de atributos genericos. So LLM gera personalizados
+193. Bairro > cidade pra SEO local. Obrigatorio em descricoes, posts, keywords, servicos
+194. Endereco brasileiro: split por " - ", 2o segmento antes da virgula = bairro
+195. Instagram sync antes do post-generator (sequencial, nao paralelo)
 
 ---
 
