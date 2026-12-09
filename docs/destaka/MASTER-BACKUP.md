@@ -1,6 +1,42 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-08 (sessao 3 final: 11 posts NCX publicados no Google, photo_suggestion fix, publisher desbloqueado.)
-**Status:** 2 clientes ativos (Paula 189 reviews, NCX Recreio 11 posts publicados). Bairro obrigatorio em todo conteudo. JSON repair pra Haiku. Post-generator + publisher desbloqueados (constraint + photo_suggestion fixes). Keywords com bairro. Geo-grid com fallback coords.
+**Ultima atualizacao:** 2026-12-09 (WhatsApp flow 4 fixes + discovery automatica + NCX 5 concorrentes reais)
+**Status:** 2 clientes ativos (Paula 189 reviews, NCX 5 concorrentes reais no Recreio). Discovery automatica na assinatura. Keyword usa gbpCategory. Bairro obrigatorio em conteudo. Post-generator + publisher funcionando. **Pendente: Paula resolver portfolio Meta para WhatsApp.**
+
+---
+
+## Sessao 2026-12-08/09: WhatsApp + Discovery + NCX
+
+### WhatsApp Connection Flow (4 bugs, commit 231a27c)
+1. connection_changed nunca parseado pelo KapsoReviewProvider
+2. Redirect ?connected=true ignorado (agora polling com auto-reload)
+3. Popup bloqueado sem feedback (agora detecta e avisa)
+4. Catch silencioso em ShadowState/DisconnectedState
+- Paula: numero bloqueado por portfolio Meta. Passo a passo enviado.
+
+### Discovery de concorrentes (4 fixes estruturais)
+- Keyword usa gbpCategory do perfil (639d523): "Clinica de Fisioterapia" vs "clinica medica"
+- profile_id NOT NULL incluido no competitor-monitor (9c86262)
+- Discovery automatica no subscription.activated (8a0a8b8)
+- Filtro pos-busca por vertical: filterByVertical (71f6c1c)
+
+### NCX concorrentes
+- 5 reais: Bio Health Care (141), Fisiounica (118), Physiofull (73), CIREF (54), Rodrigo Sancho (30)
+- Snapshots inseridos para grafico de velocidade
+
+### UX
+- Texto explicativo no geo-grid map (fbb1ac6)
+- Nome completo do concorrente na previsao de ultrapassagem (71f6c1c)
+- Grafico de velocidade sanitizado (71f6c1c)
+
+### Aprendizados 190-197
+190. Kapso envia eventos conexao fora de `message`. Parser deve tratar antes
+191. window.open apos await pode ser bloqueado. Verificar retorno null
+192. useSearchParams exige Suspense boundary
+193. Places API retorna por keyword match sem type correto. Filtro pos-busca essencial
+194. Snapshots corrompidos distorcem velocidade. Sanitizar series
+195. competitors.profile_id NOT NULL. Sem ele upsert falha silenciosamente
+196. Discovery deve disparar na assinatura, nao depender de cron/botao
+197. gbpCategory sempre mais especifica que keyword do vocab
 
 ---
 
