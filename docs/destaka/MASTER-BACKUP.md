@@ -1,6 +1,30 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-09 (WhatsApp flow 4 fixes + discovery automatica + NCX 5 concorrentes reais)
-**Status:** 2 clientes ativos (Paula 189 reviews, NCX 5 concorrentes reais no Recreio). Discovery automatica na assinatura. Keyword usa gbpCategory. Bairro obrigatorio em conteudo. Post-generator + publisher funcionando. **Pendente: Paula resolver portfolio Meta para WhatsApp.**
+**Ultima atualizacao:** 2026-12-11 (review responses com bairro + Instagram video pipeline)
+**Status:** 2 clientes ativos (Paula 189 reviews, NCX 5 concorrentes reais no Recreio). Review responses usam bairro (nao cidade generica). Instagram pipeline persiste midia no Supabase Storage + suporte a video. **Pendente: Paula resolver portfolio Meta para WhatsApp.**
+
+---
+
+## Sessao 2026-12-11: Review Responses Bairro + Instagram Video
+
+### Review responses: bairro como referencia primaria (c9962d0)
+- Prompt usa bairro em vez de cidade: "nosso time no Recreio dos Bandeirantes"
+- Expansao para bairros adjacentes em variacao (Barra, Vargem Grande etc.)
+- Extracao em 3 camadas (sublocality > parse endereco > lista conhecida)
+- Aplica manual (generate-reply API) e automatico (review-monitor cron)
+- Todos os usuarios, nao apenas NCX
+
+### Instagram pipeline: persistencia de midia + video
+- Causa raiz: URLs CDN Instagram expiravam. Modo manual armazenava URL crua
+- Fix: persistImageOnly() + persistVideoToStorage() no Supabase Storage no scrape
+- geotagAndUpload() persiste imagem mesmo sem coordenadas GPS
+- Migration 037: video_url em instagram_posts e posts
+- Video passado ao Zernio (prioridade sobre imagem)
+
+### Aprendizados 198-201
+198. URLs CDN Instagram expiram. SEMPRE persistir no Supabase Storage no scrape
+199. geotagAndUpload deve persistir sem coordenadas. Fallback pra URL temporaria e perigoso
+200. Bairro > cidade em TODAS as interacoes com Google: descricoes, posts, keywords, servicos E reviews
+201. Midia deve ser persistida o mais cedo possivel. URL temporaria = ponto de falha
 
 ---
 
