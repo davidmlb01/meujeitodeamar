@@ -1,6 +1,45 @@
 # MASTER-BACKUP: Destaka
-**Ultima atualizacao:** 2026-12-11 (review responses com bairro + Instagram video pipeline)
-**Status:** 2 clientes ativos (Paula 189 reviews, NCX 5 concorrentes reais no Recreio). Review responses usam bairro (nao cidade generica). Instagram pipeline persiste midia no Supabase Storage + suporte a video. **Pendente: Paula resolver portfolio Meta para WhatsApp.**
+**Última atualização:** 2026-12-12 (Peçanha consertado + bairro pelo CEP + repo privado)
+**Status:** 2 clientes ativos (Paula Copacabana score 90, NCX Recreio score 86). Peçanha funcionando de verdade pela primeira vez. Bairro resolvido pelo CEP (ViaCEP). Repositório privado. **Pendente: Paula resolver portfolio Meta para WhatsApp.**
+
+---
+
+## Sessão 12/12: Peçanha Consertado + Bairro pelo CEP + Repo Privado
+
+**Peçanha (product-verifier) consertado (commits 535ce2c, d5261cb, 377db80):**
+- A checagem de posts nunca funcionou desde 23/11: a query pedia a coluna `keywords`, que não existe em `posts`. Removida
+- Checagem de bairro nos posts usa o bairro real da org + vizinhos (antes: regex fixa da Zona Sul, alarme falso para a NCX)
+- Erro de consulta do próprio verificador agora aparece como "Erro no verificador" (kind verifier-error), separado de falha de produto
+- O email só diz "Peçanha despachou correção" quando despachou de fato. Falhas sem correção automática aparecem como "exige ação manual"
+- Monitor inativo: scores.snapshot_date é `date`, e a comparação em horas dava alarme falso sempre. Agora compara por dia
+- Relatório de sexta (weekly-report) não rodava checagem nenhuma e dizia "tudo funcionando". Agora roda todas
+- Evento manual `destaka/product.verify.requested` aceita `data.check_type` (full, quick, reviews-only, weekly-report)
+- Aviso "post sem scheduled_at" só conta posts scheduled/approved (os 10 do aviso eram published, falso positivo)
+- Travessões removidos dos emails
+
+**Bairro resolvido pelo CEP (commits 76e4e9d, ebeb0f2 + ebb80d3 de outra sessão):**
+- Bug: Paula lida como bairro "sala 910". Endereço "Avenida Nossa Senhora de Copacabana, 1066 - sala 910", sublocality vazia, e o parse pegava o trecho após o hífen
+- Lógica duplicada em 5 lugares (post-generator, review-monitor, generate-reply, gbp-optimizer, run-optimizer). Centralizada em `src/lib/gbp/neighborhood.ts`
+- Prioridade: CEP via ViaCEP > sublocality > parse filtrado (ignora sala, loja, andar, CEP, UF). Divergências logadas. Cache por CEP. Timeout de 3s com fallback
+- ebb80d3 (outra sessão Claude): preposição correta ("no Recreio", "em Copacabana") nas respostas de review + fallback com bairro
+- Verificado em produção: Paula = Copacabana, NCX = Recreio dos Bandeirantes. Nada com "sala 910" foi publicado (review_responses, posts e descrição checados). reviews.reply_draft não checado
+
+**Repositório davidmlb01/destaka: PÚBLICO -> PRIVADO (12/12).** 0 forks, nenhum segredo no histórico. A Vercel recebeu o push depois da mudança
+
+**Verificação de produção 12/12 12:34:** 13 OK, 3 avisos, 0 falhas, 0 erros. NCX score 86, Paula score 90, 0 reviews sem resposta
+
+**Aprendizados:**
+202. Verificador que nunca roda com sucesso é pior que nenhum: dá falsa sensação de segurança. Todo check novo precisa ser disparado manualmente uma vez e o resultado lido
+203. Bairro NUNCA por parse de texto. O CEP (ViaCEP) é a fonte oficial. O texto serve só como fallback e conferência
+204. Lógica copiada em N arquivos diverge e esconde bug. Centralizar em helper único
+205. Coluna `date` comparada em horas gera alarme falso permanente
+206. A mensagem "correção despachada" precisa refletir o que foi feito, nunca ser texto fixo
+207. Duas sessões Claude no mesmo repo commitam em paralelo. Antes do push, conferir no git log se há commits de terceiros
+
+**Pendências:**
+- [ ] review-monitor gravar heartbeat por execução (sinal real para o "monitor inativo")
+- [ ] Checar reviews.reply_draft da Paula por "sala 910"
+- [ ] Paula resolver portfolio Meta para WhatsApp Business
 
 ---
 
