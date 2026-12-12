@@ -24,7 +24,9 @@
 - ebb80d3 (outra sessão Claude): preposição correta ("no Recreio", "em Copacabana") nas respostas de review + fallback com bairro
 - Verificado em produção: Paula = Copacabana, NCX = Recreio dos Bandeirantes. Nada com "sala 910" foi publicado (review_responses, posts e descrição checados). reviews.reply_draft não checado
 
-**Repositório davidmlb01/destaka: PÚBLICO -> PRIVADO (12/12).** 0 forks, nenhum segredo no histórico. A Vercel recebeu o push depois da mudança
+**Repositório davidmlb01/destaka: PÚBLICO -> PRIVADO (12/12).** 0 forks, nenhum segredo no histórico.
+
+**Deploy travado (12/12 ~13:20):** o push do 377db80 (aviso de data só para agendados/aprovados) gerou deploy em status UNKNOWN, sem build e sem logs. `vercel deploy --prod` pela CLI também travou em UNKNOWN. Status da Vercel: operacional. Causa não identificada (suspeita: fila de build travada ou efeito do repo privado). Produção serve ebeb0f2, que já tem todas as correções principais.
 
 **Verificação de produção 12/12 12:34:** 13 OK, 3 avisos, 0 falhas, 0 erros. NCX score 86, Paula score 90, 0 reviews sem resposta
 
@@ -39,6 +41,7 @@
 **Pendências:**
 - [ ] review-monitor gravar heartbeat por execução (sinal real para o "monitor inativo")
 - [ ] Checar reviews.reply_draft da Paula por "sala 910"
+- [ ] Destravar deploy na Vercel (destaka-gqb19gs0u e destaka-mnaw9762i em UNKNOWN) e publicar 377db80
 - [ ] Paula resolver portfolio Meta para WhatsApp Business
 
 ---
